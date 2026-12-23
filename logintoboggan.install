@@ -114,3 +114,16 @@ function logintoboggan_update_1002() {
   $config->clear('login_with_email');
   $config->save();
 }
+
+/**
+ * Convert the Drupal authenticated role ID to its Backdrop machine name.
+ */
+function logintoboggan_update_1003() {
+  $config = config('logintoboggan.settings');
+  // Drupal's authenticated role ID was 2. Core converts other numeric role IDs
+  // into role names that match the ID, so only this one needs changing.
+  if ((string) $config->get('pre_auth_role') === '2') {
+    $config->set('pre_auth_role', 'authenticated');
+    $config->save();
+  }
+}
