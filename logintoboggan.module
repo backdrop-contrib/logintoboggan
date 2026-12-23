@@ -925,14 +925,17 @@ function _logintoboggan_process_validation($account) {
   }
   // Reload the user object freshly, since the cached value may have stale
   // roles, and to prepare for the possible user_save() below.
+  $original = $account;
   $account = user_load($account->uid, TRUE);
 
   // Allow other modules to react to email validation by invoking the user update hook.
   // This should only be triggered if LT's custom validation is active.
   if (!config_get('system.core', 'user_email_verification')) {
-    $edit = array();
     $account->logintoboggan_email_validated = TRUE;
-    user_module_invoke('update', $edit, $account);
+    // Match core, which provides the account as it was before the update.
+    $account->original = $original;
+    module_invoke_all('user_update', $account);
+    unset($account->original);
   }
 }
 
