@@ -17,12 +17,10 @@ function logintoboggan_main_settings() {
     '#title' => t('Log in'),
   );
 
-  $form['login']['logintoboggan_login_with_email'] = array(
-    '#type' => 'radios',
-    '#title' => t('Allow users to login using their e-mail address'),
-    '#default_value' => $config->get('login_with_email'),
-    '#options' => array($_disabled, $_enabled),
-    '#description' => t('Users will be able to enter EITHER their username OR their e-mail address to log in.'),
+  $form['login']['logintoboggan_login_method'] = array(
+    '#type' => 'item',
+    '#title' => t('Log in with e-mail address'),
+    '#markup' => t('Whether users may log in with their username, their e-mail address, or either is configured in the core <a href="!settings">account settings</a>.', array('!settings' => url('admin/config/people/settings'))),
   );
 
   $form['login']['logintoboggan_unified_login'] = array(
@@ -213,7 +211,6 @@ function logintoboggan_main_settings_submit($form, &$form_state) {
   $config->set('confirm_email_at_registration', $values['logintoboggan_confirm_email_at_registration']);
   $config->set('immediate_login_on_register', $values['logintoboggan_immediate_login_on_register']);
   $config->set('login_successful_message', $values['logintoboggan_login_successful_message']);
-  $config->set('login_with_email', $values['logintoboggan_login_with_email']);
   $config->set('minimum_password_length', $values['logintoboggan_minimum_password_length']);
   $config->set('pre_auth_role', $values['logintoboggan_pre_auth_role']);
   $config->set('purge_unvalidated_user_interval', $values['logintoboggan_purge_unvalidated_user_interval']);

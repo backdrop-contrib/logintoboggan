@@ -3,24 +3,23 @@
 The Login Toboggan module improves the Backdrop login system in an external
 module by offering the following features:
 
-   1. Allow users to login using either their username OR their email address.
-   2. Allow users to login immediately.
-   3. Provide a login form on Access Denied pages for non-logged-in
+   1. Allow users to login immediately.
+   2. Provide a login form on Access Denied pages for non-logged-in
       (anonymous) users.
-   4. The module provides two login block options: One uses JavaScript to
+   3. The module provides two login block options: One uses JavaScript to
       display the form within the block immediately upon clicking "log in".
       The other brings the user to a separate page, but returns the user to
       their original page upon login.
-   5. Customize the registration form with two e-mail fields to ensure
+   4. Customize the registration form with two e-mail fields to ensure
       accuracy.
-   6. Optionally redirect the user to a specific page when using the
+   5. Optionally redirect the user to a specific page when using the
       'immediate login' feature.
-   7. Optionally redirect the user to a specific page upon validation of their
+   6. Optionally redirect the user to a specific page upon validation of their
       e-mail address.
-   8. Optionally display a user message indicating a successful login.
-   9. Optionally combine both the login and registration form on one page.
-  10. Optionally display a 'Request new password' link on the user login form.
-  11. Optionally have unvalidated users purged from the system at a pre-defined
+   7. Optionally display a user message indicating a successful login.
+   8. Optionally combine both the login and registration form on one page.
+   9. Optionally display a 'Request new password' link on the user login form.
+  10. Optionally have unvalidated users purged from the system at a pre-defined
       interval
       (please read the CAVEATS section of INSTALL.txt for important information
        on configuringthis feature!).

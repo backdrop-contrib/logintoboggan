@@ -298,19 +298,6 @@ function logintoboggan_form_alter(&$form, &$form_state, $form_id) {
           '#weight' => -50,
         );
       }
-      if ($config->get('login_with_email')) {
-        // Ensure a valid validate array.
-        $form['#validate'] = is_array($form['#validate']) ? $form['#validate'] : array();
-        // LT's validation function must run first.
-        array_unshift($form['#validate'],'logintoboggan_user_login_validate');
-        // Use theme functions to print the username field's textual labels.
-        $form['name']['#title']       = theme('lt_username_title', array('form_id' => $form_id));
-        $form['name']['#description'] = theme('lt_username_description', array('form_id' => $form_id));
-        // Use theme functions to print the password field's textual labels.
-        $form['pass']['#title']       = theme('lt_password_title', array('form_id' => $form_id));
-        $form['pass']['#description'] = theme('lt_password_description', array('form_id' => $form_id));
-      }
-
       if (($form_id == 'user_login_block')) {
         $block_type = $config->get('login_block_type');
         if ($block_type == 1) {
@@ -499,21 +486,6 @@ function logintoboggan_user_register_submit($form, &$form_state) {
 }
 
 /**
- * Custom validation for user login form
- *
- * @ingroup logintoboggan_form
- */
-function logintoboggan_user_login_validate($form, &$form_state) {
-  if (isset($form_state['values']['name']) && $form_state['values']['name']) {
-    if ($name = db_query("SELECT name FROM {users} WHERE LOWER(mail) = LOWER(:name)", array(
-      ':name' => $form_state['values']['name'],
-    ))->fetchField()) {
-      form_set_value($form['name'], $name, $form_state);
-    }
-  }
-}
-
-/**
  * Custom validation function for user registration form
  *
  * @ingroup logintoboggan_form
@@ -551,8 +523,8 @@ function logintoboggan_user_edit_validate($form, &$form_state) {
   $account = $form['#user'];
   $edit = $form_state['values'];
 
-  // If login with mail is enabled...
-  if (config_get('logintoboggan.settings', 'login_with_email')) {
+  // If core allows logging in with an e-mail address...
+  if (config_get('system.core', 'user_login_method') !== USER_LOGIN_USERNAME_ONLY) {
     $uid = isset($account->uid) ? $account->uid : 0;
     // Check that no user is using this name for their email address.
     if (isset($edit['name']) && db_query("SELECT uid FROM {users} WHERE LOWER(mail) = LOWER(:mail) AND uid <> :uid", array(
@@ -734,18 +706,6 @@ function logintoboggan_unified_login_page($active_form = 'login') {
  */
 function logintoboggan_theme($existing, $type, $theme, $path) {
   return array(
-    'lt_username_title' => array(
-      'variables' => array('form_id' => NULL),
-    ),
-    'lt_username_description' => array(
-      'variables' => array('form_id' => NULL),
-    ),
-    'lt_password_title' => array(
-      'variables' => array('form_id' => NULL),
-    ),
-    'lt_password_description' => array(
-      'variables' => array('form_id' => NULL),
-    ),
     'lt_access_denied' => array(
       'variables' => array(),
     ),
@@ -1130,67 +1090,6 @@ function logintoboggan_mail_alter(&$message) {
  *
  * For more info on overriding theme functions, see http://drupal.org/node/55126
  */
-
-/**
- * Theme the username title of the user login form
- * and the user login block.
- */
-function theme_lt_username_title($variables) {
-  switch ($variables['form_id']) {
-    case 'user_login':
-      // Label text for the username field on the /user/login page.
-      return t('Username or e-mail address');
-      break;
-
-    case 'user_login_block':
-      // Label text for the username field when shown in a block.
-      return t('Username or e-mail');
-      break;
-  }
-}
-
-/**
- * Theme the username description of the user login form
- * and the user login block.
- */
-function theme_lt_username_description($variables) {
-  switch ($variables['form_id']) {
-    case 'user_login':
-      // The username field's description when shown on the /user/login page.
-      return t('You may login with either your assigned username or your e-mail address.');
-      break;
-    case 'user_login_block':
-      return '';
-      break;
-  }
-}
-
-/**
- * Theme the password title of the user login form
- * and the user login block.
- */
-function theme_lt_password_title($variables) {
-  // Label text for the password field.
-  return t('Password');
-}
-
-/**
- * Theme the password description of the user login form
- * and the user login block.
- */
-function theme_lt_password_description($variables) {
-  switch ($variables['form_id']) {
-    case 'user_login':
-      // The password field's description on the /user/login page.
-      return t('The password field is case sensitive.');
-      break;
-
-    case 'user_login_block':
-      // If showing the login form in a block, don't print any descriptive text.
-      return '';
-      break;
-  }
-}
 
 /**
  * Theme the Access Denied message.
