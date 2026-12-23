@@ -412,8 +412,8 @@ function logintoboggan_user_register_submit($form, &$form_state) {
   // and the pre-auth role isn't anon or auth user.
   $validating_id = logintoboggan_validating_id();
   $roles = isset($form_state['values']['roles']) ? array_filter($form_state['values']['roles']) : array();
-  if ($reg_pass_set && ($validating_id > BACKDROP_AUTHENTICATED_ROLE)) {
-    $roles[$validating_id] = 1;
+  if ($reg_pass_set && !in_array($validating_id, array(BACKDROP_ANONYMOUS_ROLE, BACKDROP_AUTHENTICATED_ROLE))) {
+    $roles[$validating_id] = $validating_id;
   }
 
   $form_state['values']['pass'] = $pass;
