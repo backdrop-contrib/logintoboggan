@@ -34,8 +34,8 @@ function logintoboggan_cron() {
     // pre-auth role -- otherwise skip.
     if (!in_array($validating_id, array(BACKDROP_ANONYMOUS_ROLE, BACKDROP_AUTHENTICATED_ROLE))) {
       $purge_time = REQUEST_TIME - $purge_interval;
-      $accounts = db_query("SELECT u.uid, u.name FROM {users} u INNER JOIN {users_roles} ur ON u.uid = ur.uid WHERE ur.rid = :rid AND u.created < :created", array(
-        ':rid' => $validating_id,
+      $accounts = db_query("SELECT u.uid, u.name FROM {users} u INNER JOIN {users_roles} ur ON u.uid = ur.uid WHERE ur.role = :role AND u.created < :created", array(
+        ':role' => $validating_id,
         ':created' => $purge_time,
       ));
 
@@ -919,7 +919,7 @@ function _logintoboggan_process_validation($account) {
     if ($pre_auth) {
       db_delete('users_roles')
         ->condition('uid', $account->uid)
-        ->condition('rid', $validating_id)
+        ->condition('role', $validating_id)
         ->execute();
     }
   }
