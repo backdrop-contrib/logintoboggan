@@ -13,6 +13,18 @@ function logintoboggan_update_last_removed() {
 }
 
 /**
+ * Implements hook_update_dependencies().
+ */
+function logintoboggan_update_dependencies() {
+  // Core sets the login method to "username only" on sites upgraded from
+  // Drupal, so that must happen before we migrate our login setting.
+  $dependencies['logintoboggan'][1002] = array(
+    'user' => 1010,
+  );
+  return $dependencies;
+}
+
+/**
  * Implement hook_disable().
  *
  */
@@ -75,4 +87,21 @@ function logintoboggan_update_1001() {
   $config->set('approval_required_status_message', $default_configs['approval_required_status_message']);
   $config->save();
 
+}
+
+/**
+ * Remove the "Login with e-mail" setting in favor of the core login method.
+ */
+function logintoboggan_update_1002() {
+  $config = config('logintoboggan.settings');
+  if ($config->get('login_with_email')) {
+    // Keep e-mail logins working for sites that had this setting enabled.
+    $system_config = config('system.core');
+    if ($system_config->get('user_login_method') == 'username_only') {
+      $system_config->set('user_login_method', 'username_or_email');
+      $system_config->save();
+    }
+  }
+  $config->clear('login_with_email');
+  $config->save();
 }

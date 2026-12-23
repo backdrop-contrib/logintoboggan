@@ -29,14 +29,6 @@ function logintoboggan_variable_variable_info($options) {
       'group' => 'user_settings',
       'localize' => FALSE,
     ),
-    'login_with_email' => array(
-      'title' => t('Allow users to login using their e-mail address', array(), $options),
-      'description' => t('Users will be able to enter EITHER their username OR their e-mail address to log in.', array(), $options),
-      'default' => 0,
-      'type' => 'boolean',
-      'group' => 'user_settings',
-      'localize' => FALSE,
-    ),
     'minimum_password_length' => array(
       'title' => t('Minimum password length', array(), $options),
       'description' => t('The minimum number of password characters required on the registration form.', array(), $options),
